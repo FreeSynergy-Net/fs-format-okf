@@ -6,3 +6,4 @@
 - [ ] Extend fs-format-markdown (first proof F-8); wait for the model format trait in interfaces.
 - [ ] Workflow okf.refresh: okf.export, okf.check, landing through the tool; no script.
 - [ ] Later: swap the reader for catalog/object data; import hand-written pages (decisions, rules, terms) as records.
+- [ ] Page cards (user's safety rule): `data/page-cards.toml` has one card per page (tracking generated or hand, who decided and when, last hash); the guard decides from the card only (no card, hand or undecided = never written; a changed generated page = red); core and gate done on branch c5/core, a PERSON must fill `decided_by` and `decided_at` of every row (all empty today) and check the proposed classification; the commit gate `check_card_changes` still needs a caller in the docs repo's CI.

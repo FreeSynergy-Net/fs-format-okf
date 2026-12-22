@@ -9,6 +9,7 @@ use serde::Deserialize;
 pub struct Words {
     pub what: String,
     pub contents: String,
+    pub contents_link: String,
     pub licence: String,
     pub state: String,
     pub open: String,
@@ -31,7 +32,6 @@ pub struct Words {
 #[derive(Debug, Deserialize)]
 pub struct Conventions {
     pub marker: String,
-    pub generated_by: String,
     pub org_url: String,
     pub branch: String,
     pub short_sha: usize,

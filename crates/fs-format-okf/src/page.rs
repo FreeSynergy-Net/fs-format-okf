@@ -1,18 +1,11 @@
-//! Pattern: Template Method (the shared frame of every generated page: front matter with `generated: {by, at, hash}`, then the marker and the body; the hash covers everything below the front matter).
+//! Pattern: Template Method (the shared frame of every generated page: front matter, then the marker line and the body; no generation record in the page, the card holds it).
 
 use crate::conventions::conventions;
-use crate::guard::body_hash;
 
-/// Builds a page from its front matter lines (each ends with a newline, `generated` is added) and its body (starts with `# name`).
+/// Builds a page from its front matter lines (each ends with a newline) and its body (starts with `# name`); the marker line is a view of the page card.
 #[must_use]
-pub fn assemble(front: &str, body: &str, at: &str) -> String {
-    let c = conventions();
-    let text = format!("\n{}\n\n{body}", c.marker);
-    format!(
-        "---\n{front}generated: {{by: \"{}\", at: \"{at}\", hash: \"{}\"}}\n---\n{text}",
-        c.generated_by,
-        body_hash(&text),
-    )
+pub fn assemble(front: &str, body: &str) -> String {
+    format!("---\n{front}---\n\n{}\n\n{body}", conventions().marker)
 }
 
 /// The text of `## title` up to the next `## ` heading, trimmed.

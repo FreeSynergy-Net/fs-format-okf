@@ -1,0 +1,1376 @@
+# One row per page of the bundle. A person fills tracking, decided_by and decided_at; the generator writes only last_hash, last_at and generator.
+
+[[page]]
+path = "decisions/actor-graph.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/ai-access-on-object.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/ai-actors-in-person-module.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/artcraft-adapters.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/artcraft-gap-table.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/base-kinds-creative-work.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/classification-on-object.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/drawing-and-whiteboard-programs.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "decisions/jscalendar-one-package.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/media-content-document.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/module-kit.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/person-facts-seat-only.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/person-names-route.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/public-reach-and-landing-route.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/read-sheet-retires-commands-json.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/rename-run.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/shared-object-words.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/sheet-only-module-start.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/table-module-and-data-program.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/vault-typed-secret-and-prompt.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "decisions/workflows-program-description.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "log.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "playbooks/cleanup-build-targets.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "playbooks/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "playbooks/launcher-per-data-program.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "repos/fs-connection-mcp.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Off by default,Blocker"
+
+[[page]]
+path = "repos/fs-data-holidays.md"
+tracking = "generated"
+sources = ["repo:fs-data-holidays@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-data.md"
+tracking = "generated"
+sources = ["repo:fs-data@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-draw.md"
+tracking = "generated"
+sources = ["repo:fs-draw@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-files.md"
+tracking = "generated"
+sources = ["repo:fs-files@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-format-jscontact.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Related"
+
+[[page]]
+path = "repos/fs-frontend-builder.md"
+tracking = "generated"
+sources = ["repo:fs-frontend-builder@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-installer.md"
+tracking = "generated"
+sources = ["repo:fs-installer@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-kernel-components.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Known gap"
+
+[[page]]
+path = "repos/fs-kernel-forms.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Known gap"
+
+[[page]]
+path = "repos/fs-kernel-objects.md"
+tracking = "generated"
+sources = ["repo:fs-kernel-objects@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-kernel-starter.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Known gap"
+
+[[page]]
+path = "repos/fs-lib-appstream.md"
+tracking = "generated"
+sources = ["repo:fs-lib-appstream@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-calendar-systems.md"
+tracking = "generated"
+sources = ["repo:fs-lib-calendar-systems@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-delivery.md"
+tracking = "generated"
+sources = ["repo:fs-lib-delivery@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-document.md"
+tracking = "generated"
+sources = ["repo:fs-lib-document@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-geo.md"
+tracking = "generated"
+sources = ["repo:fs-lib-geo@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-icu.md"
+tracking = "generated"
+sources = ["repo:fs-lib-icu@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-storage-local.md"
+tracking = "generated"
+sources = ["repo:fs-lib-storage-local@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-sun.md"
+tracking = "generated"
+sources = ["repo:fs-lib-sun@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-lib-tiles.md"
+tracking = "generated"
+sources = ["repo:fs-lib-tiles@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-marketplace.md"
+tracking = "generated"
+sources = ["repo:fs-marketplace@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-board.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Placement kinds (branches, not landed)"
+
+[[page]]
+path = "repos/fs-module-broadcast.md"
+tracking = "generated"
+sources = ["repo:fs-module-broadcast@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-build.md"
+tracking = "generated"
+sources = ["repo:fs-module-build@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-capture.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Last push"
+
+[[page]]
+path = "repos/fs-module-catalog.md"
+tracking = "generated"
+sources = ["repo:fs-module-catalog@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-decision.md"
+tracking = "generated"
+sources = ["repo:fs-module-decision@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-document.md"
+tracking = "generated"
+sources = ["repo:fs-module-document@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-drawing.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Tag-prep branches (not landed)"
+
+[[page]]
+path = "repos/fs-module-files.md"
+tracking = "generated"
+sources = ["repo:fs-module-files@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-log.md"
+tracking = "generated"
+sources = ["repo:fs-module-log@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-map.md"
+tracking = "generated"
+sources = ["repo:fs-module-map@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-movie.md"
+tracking = "generated"
+sources = ["repo:fs-module-movie@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-observance.md"
+tracking = "generated"
+sources = ["repo:fs-module-observance@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-packages.md"
+tracking = "generated"
+sources = ["repo:fs-module-packages@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-picture.md"
+tracking = "generated"
+sources = ["repo:fs-module-picture@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-recipe.md"
+tracking = "generated"
+sources = ["repo:fs-module-recipe@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-resource.md"
+tracking = "generated"
+sources = ["repo:fs-module-resource@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-rest.md"
+tracking = "generated"
+sources = ["repo:fs-module-rest@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-survey.md"
+tracking = "generated"
+sources = ["repo:fs-module-survey@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-table.md"
+tracking = "generated"
+sources = ["repo:fs-module-table@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-weather.md"
+tracking = "generated"
+sources = ["repo:fs-module-weather@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-module-workflow.md"
+tracking = "generated"
+sources = ["repo:fs-module-workflow@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-movies.md"
+tracking = "generated"
+sources = ["repo:fs-movies@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-os-activity-wayland.md"
+tracking = "generated"
+sources = ["repo:fs-os-activity-wayland@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-os-activity-windows.md"
+tracking = "generated"
+sources = ["repo:fs-os-activity-windows@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-recipes.md"
+tracking = "generated"
+sources = ["repo:fs-recipes@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-tool-capture.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Last push"
+
+[[page]]
+path = "repos/fs-weather.md"
+tracking = "generated"
+sources = ["repo:fs-weather@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-whiteboard.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "repo page with sections beyond the generated shape: Branch state"
+
+[[page]]
+path = "repos/fs-workflow-flows.md"
+tracking = "generated"
+sources = ["repo:fs-workflow-flows@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-workflows.md"
+tracking = "generated"
+sources = ["repo:fs-workflows@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/fs-writers.md"
+tracking = "generated"
+sources = ["repo:fs-writers@main"]
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = ""
+
+[[page]]
+path = "repos/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index page"
+
+[[page]]
+path = "roles/advisor.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "roles/controller.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "roles/helper.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "roles/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "roles/reviewer.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "roles/strategy.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "roles/worker.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/blinc-boundary.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/checklist.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/classification.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/design-rules.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/entry.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/everything-is-an-object.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/fix-the-workflow.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/foreign-code.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "rules/language.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/leftovers-first.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/local-states.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/object-value-variant-profile.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/principles.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/programs-zero-code.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/renames.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/rust-first.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/sessions-and-context.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/synonyms.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/technical-terms.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/tests-and-releases.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/three-roles.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/timebox-and-visibility.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/typed-parameters.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/who-does-what.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/windows-msi-per-kind.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "rules/workflows-first.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/design-cuts-2026-12.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/index.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"
+
+[[page]]
+path = "terms/profile.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/release-state.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/rename-map-0-7-0.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/rename-wave.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/shared-values.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "terms/synonym.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "hand-written page"
+
+[[page]]
+path = "types.md"
+tracking = "hand"
+sources = []
+decided_by = ""
+decided_at = ""
+last_hash = ""
+last_at = ""
+generator = ""
+reason = "index, log or type page"

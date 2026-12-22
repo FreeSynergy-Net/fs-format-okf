@@ -97,7 +97,6 @@ pub fn facts_from_tree(dir: &Path, name: &str, head: &str) -> RepoFacts {
             .filter(|l| l.trim_start().starts_with(&c.words.open_mark))
             .map(|l| l.trim_end().to_string())
             .collect(),
-        entries,
         licences,
     }
 }

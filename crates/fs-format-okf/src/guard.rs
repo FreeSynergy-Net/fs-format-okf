@@ -1,42 +1,46 @@
-//! Pattern: Specification (is a page ours, and unchanged since we wrote it: the SHA-256 of the text below the front matter is recorded in `generated`, next to the marker; a page is generated OR hand-written, never mixed).
-
-use std::fmt::Write as _;
+//! Pattern: Specification (may the generator write this page? the answer comes from the page CARD, never from the page itself; no card, no write: fail closed).
 
 use sha2::{Digest, Sha256};
+use std::fmt::Write as _;
 
-use crate::conventions::conventions;
+use crate::card::{PageCard, GENERATED, HAND};
 
-/// The generation record of a page.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Generated {
-    pub by: String,
-    pub at: String,
-    /// `None` for a page of an older process that recorded none.
-    pub hash: Option<String>,
-}
-
-/// May a page be overwritten?
+/// What the generator may do with one page.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Verdict {
-    /// Generated and unchanged: may be rewritten.
+    /// Generated card, decided, page unchanged since the last write (or not there yet): may be written.
     Overwrite,
-    /// No `generated` record and no marker: written by hand, never touched.
-    HandWritten,
-    /// RED: generated, but the body differs from the recorded hash, the hash or the marker is missing, or the marker is there without a record (mixed).
+    /// RED: generated card, but the page body differs from `last_hash`.
     HandEdited,
+    /// No card: refused (fail closed), not red.
+    NoCard,
+    /// Hand page: never written, not red.
+    Hand,
+    /// The card has no `decided_by` or `decided_at` (or an unknown tracking): refused, not red.
+    Undecided,
 }
 
-/// Front matter text and the text below it (after the closing `---` line).
-pub(crate) fn split(page: &str) -> Option<(&str, &str)> {
-    let rest = page.strip_prefix("---\n")?;
-    let end = rest.find("\n---\n")?;
-    Some((&rest[..end], &rest[end + 5..]))
+impl Verdict {
+    /// Only a hand-edited derived page is red.
+    #[must_use]
+    pub fn is_red(self) -> bool {
+        self == Verdict::HandEdited
+    }
 }
 
-/// SHA-256 (hex) of the page text below the front matter.
+/// The text below the front matter (after the closing `---` line); the whole text when there is none.
 #[must_use]
-pub fn body_hash(body: &str) -> String {
-    Sha256::digest(body.as_bytes())
+pub fn page_body(page: &str) -> &str {
+    page.strip_prefix("---\n")
+        .and_then(|r| r.find("\n---\n").map(|e| &r[e + 5..]))
+        .unwrap_or(page)
+}
+
+/// SHA-256 (hex) of the page body, line endings normalised to LF first (a Windows checkout hashes the same).
+#[must_use]
+pub fn body_hash(page: &str) -> String {
+    let lf = page.replace("\r\n", "\n");
+    Sha256::digest(page_body(&lf).as_bytes())
         .iter()
         .fold(String::new(), |mut s, b| {
             let _ = write!(s, "{b:02x}");
@@ -44,39 +48,27 @@ pub fn body_hash(body: &str) -> String {
         })
 }
 
-fn field(record: &str, key: &str) -> Option<String> {
-    let at = record.find(&format!("{key}: \""))? + key.len() + 3;
-    let len = record[at..].find('"')?;
-    Some(record[at..at + len].to_string())
+/// The card of a path.
+#[must_use]
+pub fn card_of<'a>(cards: &'a [PageCard], path: &str) -> Option<&'a PageCard> {
+    cards.iter().find(|c| c.path == path)
 }
 
-/// The `generated: {by, at, hash}` record of a page, if it has one.
+/// Decides what may happen to the page at `path`; `existing` is its text, `None` when it is not there yet.
 #[must_use]
-pub fn generated_of(page: &str) -> Option<Generated> {
-    let (front, _) = split(page)?;
-    let line = front.lines().find(|l| l.starts_with("generated:"))?;
-    Some(Generated {
-        by: field(line, "by")?,
-        at: field(line, "at").unwrap_or_default(),
-        hash: field(line, "hash"),
-    })
-}
-
-/// True when the page has a `generated` record.
-#[must_use]
-pub fn is_generated(page: &str) -> bool {
-    generated_of(page).is_some()
-}
-
-/// Tells whether `existing` may be overwritten by a new generation.
-#[must_use]
-pub fn may_overwrite(existing: &str) -> Verdict {
-    let body = split(existing).map_or("", |(_, b)| b);
-    let marked = body.contains(&conventions().marker);
-    match generated_of(existing) {
-        None if marked => Verdict::HandEdited,
-        None => Verdict::HandWritten,
-        Some(g) if marked && g.hash.as_deref() == Some(&body_hash(body)) => Verdict::Overwrite,
+pub fn decide(cards: &[PageCard], path: &str, existing: Option<&str>) -> Verdict {
+    let Some(card) = card_of(cards, path) else {
+        return Verdict::NoCard;
+    };
+    if card.tracking == HAND {
+        return Verdict::Hand;
+    }
+    if card.tracking != GENERATED || !card.is_decided() {
+        return Verdict::Undecided;
+    }
+    match existing {
+        None => Verdict::Overwrite,
+        Some(text) if body_hash(text) == card.last_hash => Verdict::Overwrite,
         Some(_) => Verdict::HandEdited,
     }
 }
