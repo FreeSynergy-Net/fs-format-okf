@@ -1,0 +1,32 @@
+# The conventions of an OKF page, as data. Code reads this file (embedded at build time); nothing here is copied into code.
+marker = "<!-- generated, do not edit -->"
+generated_by = "process:fs-format-okf"
+org_url = "https://github.com/FreeSynergy-Net"
+branch = "main"
+short_sha = 8
+default_kind = "program"
+# Front matter keys every page has, in this order for a generated page.
+required = ["type", "title", "description", "status", "resource", "tags", "sources", "generated"]
+# Name prefix -> kind tag, longest first.
+kinds = [["fs-module-", "module"], ["fs-lib-", "library"], ["fs-kernel-", "kernel"], ["fs-tool-", "tool"], ["fs-format-", "format"]]
+licence_prefixes = ["LICENSE", "LICENCE", "COPYING"]
+
+[words]
+what = "What it is"
+contents = "Contents"
+licence = "Licence"
+state = "State"
+open = "Open items"
+version = "Version"
+commands = "Commands"
+steps = "Steps"
+signature = "Written by the bundle owner with the help of an AI assistant (Claude)."
+no_readme = "The repository has no README.md."
+no_items = "No open items: the repository has no CHECKLIST.md, or it has no unchecked line."
+open_lead = "Unchecked lines of `CHECKLIST.md` on the default branch, verbatim:"
+no_licence = "No licence file at the top level."
+no_version = "none"
+version_label = "- Version: "
+branch_label = "- Default branch: `"
+head_label = "head "
+open_mark = "- [ ]"

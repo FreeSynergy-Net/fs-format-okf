@@ -1,0 +1,8 @@
+# Core of the OKF format package: plain functions, no trait yet (waits for the model format trait).
+[workspace]
+resolver = "2"
+members = ["crates/fs-format-okf"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,15 @@
+[package]
+name = "fs-format-okf"
+version = "0.0.1"
+description = "Core of the OKF format: typed values of Repo, Module and Workflow (the shape of their kind sheets), the writer (values to page), the reader of a cloned tree, the read-back, and the guard between generated and hand-written pages"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+toml = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"

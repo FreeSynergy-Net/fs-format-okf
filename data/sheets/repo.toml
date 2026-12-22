@@ -1,0 +1,43 @@
+# Sheet of the kind Repo: the fields the page is made from. The Rust struct `RepoFacts` has exactly these fields (a test checks it).
+kind = "Repo"
+
+[[field]]
+name = "name"
+type = "text"
+label = "repo.name"
+[[field]]
+name = "paragraph"
+type = "text"
+label = "repo.paragraph"
+[[field]]
+name = "has_checklist"
+type = "flag"
+label = "repo.has-checklist"
+[[field]]
+name = "version"
+type = "text"
+label = "repo.version"
+[[field]]
+name = "version_key"
+type = "text"
+label = "repo.version-key"
+[[field]]
+name = "version_file"
+type = "text"
+label = "repo.version-file"
+[[field]]
+name = "head"
+type = "text"
+label = "repo.head"
+[[field]]
+name = "entries"
+type = "list"
+label = "repo.entries"
+[[field]]
+name = "licences"
+type = "list"
+label = "repo.licences"
+[[field]]
+name = "open"
+type = "list"
+label = "repo.open-items"

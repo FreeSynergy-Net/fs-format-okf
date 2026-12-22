@@ -1,0 +1,14 @@
+kind = "Workflow"
+
+[[field]]
+name = "name"
+type = "text"
+label = "workflow.name"
+[[field]]
+name = "summary"
+type = "text"
+label = "workflow.summary"
+[[field]]
+name = "steps"
+type = "list"
+label = "workflow.steps"

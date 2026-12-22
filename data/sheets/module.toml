@@ -1,0 +1,18 @@
+kind = "Module"
+
+[[field]]
+name = "name"
+type = "text"
+label = "module.name"
+[[field]]
+name = "summary"
+type = "text"
+label = "module.summary"
+[[field]]
+name = "version"
+type = "text"
+label = "module.version"
+[[field]]
+name = "commands"
+type = "list"
+label = "module.commands"
