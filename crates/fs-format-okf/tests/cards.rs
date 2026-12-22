@@ -4,7 +4,8 @@ use std::fs;
 
 use fs_format_okf::{
     adopt, body_hash, cards_to_text, check_card_changes, decide, facts_to_page, parse_cards,
-    record_write, roundtrip, stale, GateVerdict, PageCard, RepoFacts, Verdict,
+    record_write, restore_log_line, restore_record, restore_side_name, roundtrip, stale,
+    GateVerdict, PageCard, RepoFacts, Verdict,
 };
 
 fn card(path: &str, tracking: &str) -> PageCard {
@@ -49,17 +50,8 @@ fn one_row_per_verdict() {
     let edited = p.replace("Text here", "Changed");
     assert_eq!(
         decide(&cards, "repos/fs-a.md", Some(&edited)),
-        Verdict::HandEdited
+        Verdict::Restore
     );
-    assert!(Verdict::HandEdited.is_red());
-    assert!(![
-        Verdict::NoCard,
-        Verdict::Hand,
-        Verdict::Undecided,
-        Verdict::Overwrite
-    ]
-    .iter()
-    .any(|v| v.is_red()));
     let mut blank = card("repos/fs-c.md", "generated");
     blank.decided_at = " ".into();
     assert_eq!(decide(&[blank], "repos/fs-c.md", None), Verdict::Undecided);
@@ -241,13 +233,50 @@ fn roundtrip_reads_the_cards() {
     assert!(r.is_green(), "{:?}", r.red);
     assert_eq!((r.checked, r.skipped), (1, 1));
     fs::write(d.path().join("fs-a.md"), p.replace("More.", "Other.")).unwrap();
-    assert_eq!(
-        roundtrip(d.path(), &cards).red[0].1,
-        "hand-edited derived page"
-    );
+    let r = roundtrip(d.path(), &cards);
+    assert!(r.is_green());
+    assert_eq!(r.restored, vec!["fs-a.md".to_string()]);
     let wrong = p.replace("status: draft", "status: final");
     fs::write(d.path().join("fs-a.md"), &wrong).unwrap();
     a.last_hash = body_hash(&wrong);
     let r = roundtrip(d.path(), &[a]);
     assert_eq!(r.red.len(), 1, "{r:?}");
+}
+
+#[test]
+fn restore_record_keeps_the_foreign_content_and_the_log_line_has_five_parts() {
+    let foreign = "somebody's text\nwith lines";
+    let r = restore_record("repos/fs-a.md", foreign, "2026-12-22T11:00:00Z", "  ");
+    assert_eq!(r.foreign_text, foreign);
+    assert_eq!(r.who, "unknown");
+    assert_eq!(r.foreign_hash, body_hash(foreign));
+    let named = restore_record("repos/fs-a.md", foreign, "T", "A Person");
+    assert_eq!(named.who, "A Person");
+    let line = restore_log_line(&r);
+    let parts: Vec<&str> = line.split('\t').collect();
+    assert_eq!(parts.len(), 5);
+    assert_eq!(
+        &parts[..4],
+        &[
+            "2026-12-22T11:00:00Z",
+            "unknown",
+            "repos/fs-a.md",
+            r.foreign_hash.as_str()
+        ]
+    );
+    assert_eq!(parts[4], restore_side_name(&r));
+    assert!(parts[4].starts_with("repos__fs-a.md.") && parts[4].ends_with(".foreign"));
+}
+
+#[test]
+fn side_name_is_safe_for_any_path() {
+    for path in ["", "Ünï/cödé ✓.md", "a\\b/../c", "\u{0}x", "日本語.md"] {
+        let name = restore_side_name(&restore_record(path, "t", "T", "w"));
+        assert!(
+            name.chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')),
+            "{name}"
+        );
+        assert!(name.ends_with(".foreign"));
+    }
 }

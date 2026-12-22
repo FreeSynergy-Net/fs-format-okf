@@ -19,6 +19,8 @@ pub struct RoundTrip {
     pub checked: usize,
     /// Cards that were left alone: hand, undecided, no page yet, unreadable kind.
     pub skipped: usize,
+    /// Tracked pages somebody wrote: they would be overwritten again (and logged), not red.
+    pub restored: Vec<String>,
     /// (path, reason) of every red finding.
     pub red: Vec<(String, String)>,
 }
@@ -41,7 +43,7 @@ fn again(page: &str) -> Option<String> {
     }
 }
 
-/// For every card: a hand page, an undecided card and a page without a card are skipped; a hand-edited derived page is red; a generated page must come back byte for byte (LF).
+/// For every card: a hand page, an undecided card and a page without a card are skipped; a tracked page somebody wrote is listed in `restored` (not red); a generated page must come back byte for byte (LF).
 #[must_use]
 pub fn roundtrip(bundle: &Path, cards: &[PageCard]) -> RoundTrip {
     let mut out = RoundTrip::default();
@@ -51,11 +53,7 @@ pub fn roundtrip(bundle: &Path, cards: &[PageCard]) -> RoundTrip {
             continue;
         };
         match decide(cards, &card.path, Some(&text)) {
-            Verdict::HandEdited => {
-                out.checked += 1;
-                out.red
-                    .push((card.path.clone(), "hand-edited derived page".into()));
-            }
+            Verdict::Restore => out.restored.push(card.path.clone()),
             Verdict::Overwrite => {
                 out.checked += 1;
                 let missing = missing_front_matter(&text);

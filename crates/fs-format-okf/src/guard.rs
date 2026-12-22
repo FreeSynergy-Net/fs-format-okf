@@ -10,22 +10,14 @@ use crate::card::{PageCard, GENERATED, HAND};
 pub enum Verdict {
     /// Generated card, decided, page unchanged since the last write (or not there yet): may be written.
     Overwrite,
-    /// RED: generated card, but the page body differs from `last_hash`.
-    HandEdited,
+    /// Generated card, but the page body differs from `last_hash`: somebody wrote a tracked file. It is overwritten again and the foreign content is logged (see [`crate::restore`]); not red.
+    Restore,
     /// No card: refused (fail closed), not red.
     NoCard,
     /// Hand page: never written, not red.
     Hand,
     /// The card has no `decided_by` or `decided_at` (or an unknown tracking): refused, not red.
     Undecided,
-}
-
-impl Verdict {
-    /// Only a hand-edited derived page is red.
-    #[must_use]
-    pub fn is_red(self) -> bool {
-        self == Verdict::HandEdited
-    }
 }
 
 /// The text below the front matter (after the closing `---` line); the whole text when there is none.
@@ -69,6 +61,6 @@ pub fn decide(cards: &[PageCard], path: &str, existing: Option<&str>) -> Verdict
     match existing {
         None => Verdict::Overwrite,
         Some(text) if body_hash(text) == card.last_hash => Verdict::Overwrite,
-        Some(_) => Verdict::HandEdited,
+        Some(_) => Verdict::Restore,
     }
 }

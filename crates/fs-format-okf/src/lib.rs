@@ -12,6 +12,7 @@ pub mod parse_other;
 pub mod reader;
 pub mod render;
 pub mod render_other;
+pub mod restore;
 pub mod roundtrip;
 pub mod sheet;
 
@@ -25,4 +26,5 @@ pub use parse_other::{page_to_module, page_to_workflow};
 pub use reader::facts_from_tree;
 pub use render::facts_to_page;
 pub use render_other::{module_to_page, workflow_to_page};
+pub use restore::{restore_log_line, restore_record, restore_side_name, RestoreRecord};
 pub use roundtrip::{roundtrip, RoundTrip};
