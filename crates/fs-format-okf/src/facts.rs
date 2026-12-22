@@ -14,8 +14,6 @@ pub struct RepoFacts {
     pub version_key: String,
     pub version_file: String,
     pub head: String,
-    /// Top-level entries, byte order, folders with a trailing slash.
-    pub entries: Vec<String>,
     pub licences: Vec<String>,
     /// Unchecked `- [ ]` lines of CHECKLIST.md, verbatim.
     pub open: Vec<String>,

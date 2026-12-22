@@ -5,9 +5,8 @@ use std::path::Path;
 
 use fs_format_okf::sheet::{parse, SHEETS};
 use fs_format_okf::{
-    facts_from_tree, facts_to_page, generated_of, is_generated, may_overwrite, module_to_page,
-    page_to_facts, page_to_module, page_to_workflow, roundtrip, workflow_to_page, ModuleFacts,
-    RepoFacts, Verdict, WorkflowFacts,
+    facts_from_tree, facts_to_page, module_to_page, page_to_facts, page_to_module,
+    page_to_workflow, workflow_to_page, ModuleFacts, PageCard, RepoFacts, WorkflowFacts,
 };
 use serde::Serialize;
 
@@ -27,10 +26,11 @@ fn tree(files: &[(&str, &str)]) -> tempfile::TempDir {
 
 fn page_of(files: &[(&str, &str)]) -> String {
     let t = tree(files);
-    facts_to_page(
-        &facts_from_tree(t.path(), "fs-module-x", "0123456789abcdef"),
-        "T",
-    )
+    facts_to_page(&facts_from_tree(
+        t.path(),
+        "fs-module-x",
+        "0123456789abcdef",
+    ))
 }
 
 fn keys<T: Serialize + Default>() -> Vec<(String, String)> {
@@ -77,6 +77,7 @@ fn structs_carry_exactly_the_sheet_fields() {
     assert_eq!(of("Repo"), sorted(keys::<RepoFacts>()));
     assert_eq!(of("Module"), sorted(keys::<ModuleFacts>()));
     assert_eq!(of("Workflow"), sorted(keys::<WorkflowFacts>()));
+    assert_eq!(of("PageCard"), sorted(keys::<PageCard>()));
     assert!(sheets
         .iter()
         .all(|s| s.field.iter().all(|f| !f.label.is_empty())));
@@ -116,7 +117,7 @@ fn repo_page_shape_and_open_lines() {
     assert!(p.contains("description: \"First line of the text.\""));
     assert!(p.contains("- [ ] open one (owner: a)\n  - [ ] indented open"));
     assert!(!p.contains("done one"));
-    assert!(p.contains("- `src/`") && !p.contains(".git"));
+    assert!(p.contains("tree/01234567") && !p.contains("`src/`"));
     assert!(p.contains("`LICENSE-APACHE` and `LICENSE-MIT` exist"));
     assert!(p.contains("head 01234567."));
     assert!(p.contains("<!-- generated, do not edit -->"));
@@ -154,12 +155,11 @@ fn page_to_facts_to_page_is_stable() {
         ("docs/x", ""),
     ]);
     let facts = facts_from_tree(t.path(), "fs-lib-y", "abcdef0123456789");
-    let page = facts_to_page(&facts, "2026-12-22T10:00:00Z");
+    let page = facts_to_page(&facts);
     let back = page_to_facts(&page).unwrap();
     assert_eq!(back.open, facts.open);
-    assert_eq!(back.entries, facts.entries);
     assert_eq!(back.version, "0.1.0");
-    assert_eq!(facts_to_page(&back, "2026-12-22T10:00:00Z"), page);
+    assert_eq!(facts_to_page(&back), page);
 }
 
 #[test]
@@ -170,48 +170,15 @@ fn module_and_workflow_rows() {
         version: "0.1.0".into(),
         commands: vec!["record.add".into(), "record.edit".into()],
     };
-    let p = module_to_page(&m, "T");
+    let p = module_to_page(&m);
     assert_eq!(page_to_module(&p).unwrap(), m);
-    assert_eq!(may_overwrite(&p), Verdict::Overwrite);
     let w = WorkflowFacts {
         name: "okf-refresh".into(),
         summary: "Refreshes the pages.".into(),
         steps: vec!["export".into(), "check".into()],
     };
-    let p = workflow_to_page(&w, "T");
+    let p = workflow_to_page(&w);
     assert_eq!(page_to_workflow(&p).unwrap(), w);
-}
-
-#[test]
-fn guard_rows() {
-    let page = page_of(&[("README.md", README)]);
-    assert!(is_generated(&page));
-    assert_eq!(generated_of(&page).unwrap().at, "T");
-    assert_eq!(may_overwrite(&page), Verdict::Overwrite);
-    let hand = "---\ntype: Repo\ntitle: \"x\"\n---\n\n# x\n\nText.\n";
-    assert!(!is_generated(hand));
-    assert_eq!(may_overwrite(hand), Verdict::HandWritten);
-    let edited = page.replace("First line", "Changed line");
-    assert_eq!(may_overwrite(&edited), Verdict::HandEdited);
-    let no_hash = "---\ntype: Repo\ngenerated: {by: \"process:old\", at: \"T\"}\n---\n\n# x\n";
-    assert_eq!(may_overwrite(no_hash), Verdict::HandEdited);
-    let mixed = hand.replace("Text.", "<!-- generated, do not edit -->");
-    assert_eq!(may_overwrite(&mixed), Verdict::HandEdited);
-}
-
-#[test]
-fn roundtrip_over_a_folder() {
-    let d = tempfile::tempdir().unwrap();
-    let page = page_of(&[("README.md", README), ("CHECKLIST.md", CHECK)]);
-    fs::write(d.path().join("a.md"), &page).unwrap();
-    fs::write(d.path().join("hand.md"), "---\ntype: Rule\n---\n\n# r\n").unwrap();
-    let r = roundtrip(d.path());
-    assert!(r.is_green(), "{:?}", r.red);
-    assert_eq!((r.checked, r.hand_written), (1, 1));
-    fs::write(d.path().join("b.md"), page.replace("Third.", "Fourth.")).unwrap();
-    let r = roundtrip(d.path());
-    assert_eq!(r.red.len(), 1);
-    assert_eq!(r.red[0].0, "b.md");
 }
 
 /// Oracle: with `OKF_ORACLE_DIR` (the old pages) and `OKF_ORACLE_OUT` set, every page is read and written again into the out folder.
@@ -229,8 +196,7 @@ fn oracle_regenerates_old_pages() {
         .split_whitespace()
     {
         let old = fs::read_to_string(Path::new(&from).join(name)).unwrap();
-        let at = generated_of(&old).map_or_else(String::new, |g| g.at);
         let facts = page_to_facts(&old).unwrap();
-        fs::write(Path::new(&to).join(name), facts_to_page(&facts, &at)).unwrap();
+        fs::write(Path::new(&to).join(name), facts_to_page(&facts)).unwrap();
     }
 }

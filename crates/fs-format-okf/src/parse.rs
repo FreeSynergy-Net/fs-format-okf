@@ -4,12 +4,6 @@ use crate::conventions::conventions;
 use crate::facts::RepoFacts;
 use crate::page::{section, title_of};
 
-fn quoted(line: &str) -> Option<&str> {
-    let a = line.find('`')? + 1;
-    let b = a + line[a..].find('`')?;
-    Some(&line[a..b])
-}
-
 /// (version, key, file) of the `Version:` line of the State section.
 fn version(page: &str) -> (String, String, String) {
     let w = &conventions().words;
@@ -61,11 +55,6 @@ pub fn page_to_facts(page: &str) -> Option<RepoFacts> {
         version_key,
         version_file,
         head: head(page),
-        entries: section(page, &w.contents)
-            .lines()
-            .filter(|l| l.starts_with("- `"))
-            .filter_map(|l| quoted(l).map(ToString::to_string))
-            .collect(),
         licences: section(page, &w.licence)
             .split('`')
             .skip(1)

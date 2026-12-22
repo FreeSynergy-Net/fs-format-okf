@@ -19,11 +19,12 @@ pub struct Sheet {
     pub field: Vec<Field>,
 }
 
-/// The three sheets, as embedded.
-pub const SHEETS: [&str; 3] = [
+/// The four sheets, as embedded.
+pub const SHEETS: [&str; 4] = [
     include_str!("../../../data/sheets/repo.toml"),
     include_str!("../../../data/sheets/module.toml"),
     include_str!("../../../data/sheets/workflow.toml"),
+    include_str!("../../../data/sheets/page-card.toml"),
 ];
 
 /// Reads one sheet.

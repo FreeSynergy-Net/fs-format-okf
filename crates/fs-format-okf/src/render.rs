@@ -1,4 +1,4 @@
-//! Pattern: Template Method (the WRITER for kind Repo, the future export function: [`RepoFacts`] to page text; same facts and `at` give the same bytes).
+//! Pattern: Template Method (the WRITER for kind Repo, the future export function: [`RepoFacts`] to page text; same facts give the same bytes).
 
 use std::fmt::Write as _;
 
@@ -67,10 +67,10 @@ fn body(f: &RepoFacts, short: &str) -> String {
     } else {
         &f.paragraph
     };
-    let contents = f.entries.iter().fold(String::new(), |mut s, e| {
-        let _ = writeln!(s, "- `{e}`");
-        s
-    });
+    let contents = format!(
+        "{} {}/{}/tree/{short}\n",
+        w.contents_link, c.org_url, f.name
+    );
     let open = if f.open.is_empty() {
         w.no_items.clone()
     } else {
@@ -87,7 +87,7 @@ fn body(f: &RepoFacts, short: &str) -> String {
 
 /// The whole page of a repo.
 #[must_use]
-pub fn facts_to_page(f: &RepoFacts, at: &str) -> String {
+pub fn facts_to_page(f: &RepoFacts) -> String {
     let c = conventions();
     let short: String = f.head.chars().take(c.short_sha).collect();
     let desc = if f.paragraph.is_empty() {
@@ -104,5 +104,5 @@ pub fn facts_to_page(f: &RepoFacts, at: &str) -> String {
         tags(&f.name),
         sources(f, &short),
     );
-    assemble(&front, &body(f, &short), at)
+    assemble(&front, &body(f, &short))
 }

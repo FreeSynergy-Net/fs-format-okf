@@ -1,0 +1,39 @@
+# Sheet of the kind PageCard: one row per page of the bundle in data/page-cards.toml. The Rust struct `PageCard` has exactly these fields (a test checks it).
+kind = "PageCard"
+
+[[field]]
+name = "path"
+type = "text"
+label = "page-card.path"
+[[field]]
+name = "tracking"
+type = "text"
+label = "page-card.tracking"
+[[field]]
+name = "sources"
+type = "list"
+label = "page-card.sources"
+[[field]]
+name = "decided_by"
+type = "text"
+label = "page-card.decided-by"
+[[field]]
+name = "decided_at"
+type = "text"
+label = "page-card.decided-at"
+[[field]]
+name = "last_hash"
+type = "text"
+label = "page-card.last-hash"
+[[field]]
+name = "last_at"
+type = "text"
+label = "page-card.last-at"
+[[field]]
+name = "generator"
+type = "text"
+label = "page-card.generator"
+[[field]]
+name = "reason"
+type = "text"
+label = "page-card.reason"

@@ -27,7 +27,7 @@ fn list(items: &[String]) -> String {
 
 /// A module page: What it is, Version, Commands.
 #[must_use]
-pub fn module_to_page(m: &ModuleFacts, at: &str) -> String {
+pub fn module_to_page(m: &ModuleFacts) -> String {
     let w = &conventions().words;
     let body = format!(
         "# {}\n\n## {}\n\n{}\n\n## {}\n\n{}\n\n## {}\n\n{}\n{}\n",
@@ -40,12 +40,12 @@ pub fn module_to_page(m: &ModuleFacts, at: &str) -> String {
         list(&m.commands),
         w.signature
     );
-    assemble(&front("Module", &m.name, &m.summary), &body, at)
+    assemble(&front("Module", &m.name, &m.summary), &body)
 }
 
 /// A workflow page: What it is, Steps.
 #[must_use]
-pub fn workflow_to_page(wf: &WorkflowFacts, at: &str) -> String {
+pub fn workflow_to_page(wf: &WorkflowFacts) -> String {
     let w = &conventions().words;
     let body = format!(
         "# {}\n\n## {}\n\n{}\n\n## {}\n\n{}\n{}\n",
@@ -56,5 +56,5 @@ pub fn workflow_to_page(wf: &WorkflowFacts, at: &str) -> String {
         list(&wf.steps),
         w.signature
     );
-    assemble(&front("Workflow", &wf.name, &wf.summary), &body, at)
+    assemble(&front("Workflow", &wf.name, &wf.summary), &body)
 }

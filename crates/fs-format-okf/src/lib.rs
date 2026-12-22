@@ -1,7 +1,10 @@
-//! Pattern: Facade (plain functions, no trait, no CLI: [`reader`] reads a cloned tree into typed values, [`render`] writes the pages, [`parse`] reads them back, [`guard`] says whether a page may be overwritten, [`roundtrip`] is the read-back check; sheets and conventions are data files).
+//! Pattern: Facade (plain functions, no trait, no CLI: [`reader`] reads a cloned tree into typed values, [`render`] writes the pages, [`parse`] reads them back, [`guard`] decides from the page card whether a page may be written, [`gate`] checks changes of the card file, [`roundtrip`] is the read-back check; sheets and conventions are data files).
 
+pub mod card;
+pub mod cardops;
 pub mod conventions;
 pub mod facts;
+pub mod gate;
 pub mod guard;
 pub mod page;
 pub mod parse;
@@ -12,8 +15,11 @@ pub mod render_other;
 pub mod roundtrip;
 pub mod sheet;
 
+pub use card::{cards_to_text, parse_cards, PageCard};
+pub use cardops::{adopt, generator_name, record_write, stale};
 pub use facts::{ModuleFacts, RepoFacts, WorkflowFacts};
-pub use guard::{body_hash, generated_of, is_generated, may_overwrite, Generated, Verdict};
+pub use gate::{check_card_changes, GateVerdict};
+pub use guard::{body_hash, decide, page_body, Verdict};
 pub use parse::page_to_facts;
 pub use parse_other::{page_to_module, page_to_workflow};
 pub use reader::facts_from_tree;

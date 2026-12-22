@@ -30,10 +30,6 @@ name = "head"
 type = "text"
 label = "repo.head"
 [[field]]
-name = "entries"
-type = "list"
-label = "repo.entries"
-[[field]]
 name = "licences"
 type = "list"
 label = "repo.licences"
