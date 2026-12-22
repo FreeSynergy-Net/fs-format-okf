@@ -207,7 +207,9 @@ fn card_file_round_trips_and_the_shipped_file_loads() {
     c.sources = vec!["repo:a@main".into(), "repo:b@main".into()];
     c.reason = "say \"hi\"".into();
     assert_eq!(parse_cards(&cards_to_text(&[c.clone()])).unwrap(), vec![c]);
-    let text = include_str!("../../../data/page-cards.toml");
+    // A Windows checkout may hold CRLF; the card file is read and written with LF.
+    let text = include_str!("../../../data/page-cards.toml").replace("\r\n", "\n");
+    let text = text.as_str();
     let cards = parse_cards(text).unwrap();
     assert_ne!(cards.len(), 0);
     assert_eq!(cards_to_text(&cards), text);
